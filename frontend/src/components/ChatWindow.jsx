@@ -18,9 +18,10 @@ export default function ChatWindow({ conversation }) {
 
   useEffect(() => {
     let cancelled = false;
-    api.get(`/conversations/${conversation._id}/messages`).then(({ data }) => {
+    const check=api.get(`/conversations/${conversation._id}/messages`).then(({ data }) => {
       if (!cancelled) setMessages(data.messages);
     });
+    console.log(JSON.stringify(check));
     return () => {
       cancelled = true;
     };
